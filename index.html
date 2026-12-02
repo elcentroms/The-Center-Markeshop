@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -85,6 +86,28 @@ h1 em{font-style:normal;color:var(--gold)}
 .add.ok{background:var(--gold-d);color:var(--deep)}
 .empty{grid-column:1/-1;text-align:center;padding:40px 10px;opacity:.8}
 
+/* OFERTAS FIN DE AÑO */
+.ofertas{margin:0 0 42px;scroll-margin-top:80px}
+.ofertas .eyebrow{margin-bottom:4px}
+.ofertas-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:700px){.ofertas-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+.ofertas .card-body{gap:0;padding:12px 14px 14px}
+.o-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.o-tag{font-weight:600;font-size:14px}
+.o-price{font-family:'Fraunces',serif;font-weight:800;font-size:30px;line-height:1;color:var(--petrol)}
+.o-toggle{margin-top:6px;border:2px solid var(--petrol);background:transparent;color:var(--petrol);border-radius:999px;padding:10px;
+  font:700 13px 'Outfit',sans-serif;letter-spacing:.6px;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.o-toggle:active{transform:scale(.96)}
+.o-toggle[aria-expanded="true"]{background:var(--petrol);color:#fff}
+.o-add{margin-top:8px}
+.o-desc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.o-desc.open{grid-template-rows:1fr}
+.o-desc>div{overflow:hidden}
+.o-desc ul{list-style:none;padding:12px 0 0}
+.o-desc li{position:relative;font-size:13.5px;line-height:1.4;padding:6px 0 6px 22px;border-bottom:1px dashed rgba(16,32,46,.15)}
+.o-desc li:last-child{border-bottom:none}
+.o-desc li::before{content:'✓';position:absolute;left:2px;top:6px;color:var(--gold-d);font-weight:700}
+
 /* COMO FUNCIONA */
 .steps{margin:46px 0 10px}
 .step-grid{display:grid;gap:12px;margin-top:14px}
@@ -145,6 +168,7 @@ footer{margin-top:36px;padding:22px 16px;text-align:center;border-top:1px solid 
     <p>Alimentos, aseo y artículos del hogar. Tú eliges desde aquí, pagas por Zelle y nosotros lo llevamos a domicilio en Cuba.</p>
     <div class="hero-btns">
       <a class="btn btn-gold" href="#catalogo">Ver catálogo</a>
+      <a class="btn btn-glass" href="#ofertas">🎄 Ofertas Fin de Año</a>
       <a class="btn btn-glass" href="#como">Cómo funciona</a>
     </div>
   </header>
@@ -153,6 +177,13 @@ footer{margin-top:36px;padding:22px 16px;text-align:center;border-top:1px solid 
     <div><b>💸</b>Pago por Zelle desde EE.UU.</div>
     <div><b>🏠</b>Entrega a domicilio en Cuba</div>
     <div><b>💬</b>Precios por WhatsApp</div>
+  </section>
+
+  <section class="ofertas" id="ofertas">
+    <div class="eyebrow">Nochebuena · Fin de Año</div>
+    <h2 class="section-title">Ofertas Fin de Año</h2>
+    <p class="section-sub">Combos especiales para celebrar en familia. Toca "Leer descripción" para ver todo lo que incluye cada oferta.</p>
+    <div class="ofertas-grid" id="ofertas-grid"></div>
   </section>
 
   <section id="catalogo">
@@ -307,6 +338,111 @@ frutas-vegetales|agua-coco|Agua de Coco
 frutas-vegetales|fruta-bomba|Fruta Bomba
 `.trim().split('\n').map(l=>{const [cat,img,name]=l.split('|');return {cat,img,name};});
 
+// Ofertas Fin de Año | imagen: oferta-N.jpg
+const OFERTAS = [
+  { n:1, price:160, items:[
+    "Un paquete de coditos",
+    "Un paquete de fideos",
+    "Un paquete de spaghetti",
+    "Un paquete de café",
+    "Una bolsa de leche en polvo",
+    "Un pomo de aceite",
+    "5 paquetes de refresco instantáneo",
+    "5 paquetes de galletas dulces",
+    "Un pomo de mayonesa",
+    "3 paquetes de sorbetos",
+    "2 tubos de picadillo",
+    "2 paquetes de salchichas",
+    "2 latas de pasta de tomate",
+    "Un paquete grande de galletas de soda",
+    "Un cartón de huevos",
+    "5 sazones Goya",
+    "5 lb de arroz",
+    "5 lb de frijoles negros",
+    "5 lb de costillas de cerdo",
+    "5 lb de lomo de cerdo",
+    "5 lb de pollo"
+  ]},
+  { n:2, price:150, items:[
+    "5 lb de pollo",
+    "5 lb de costillas de cerdo",
+    "10 lb de lomo de cerdo",
+    "Una bolsa de leche en polvo",
+    "Un pomo de aceite",
+    "Una lata de pasta de tomate",
+    "Dos paquetes de picadillo",
+    "Dos paquetes de salchichas",
+    "Un paquete de café",
+    "5 lb de frijoles negros",
+    "5 lb de arroz",
+    "Una lata de sardinas",
+    "Una lata de carne de res prensada",
+    "Un cartón de huevos",
+    "5 sazones Goya"
+  ]},
+  { n:3, price:220, items:[
+    "10 lb de lomo de cerdo",
+    "10 lb de pollo",
+    "Una paleta de cerdo de entre 15-17 lb",
+    "Una bolsa de leche en polvo",
+    "Dos pomos de aceite",
+    "2 latas de carne de res prensada",
+    "2 latas de sardinas",
+    "2 latas de pasta de tomate",
+    "3 paquetes de picadillo",
+    "3 paquetes de salchichas",
+    "Un paquete de café",
+    "5 lb de frijoles negros",
+    "10 lb de arroz",
+    "Un cartón de huevos",
+    "5 sazones Goya"
+  ]},
+  { n:4, price:380, items:[
+    "Un pernil de cerdo de entre 18-20 lb",
+    "2 paletas de cerdo de entre 15-17 lb",
+    "10 lb de pollo",
+    "Una ristra de ajo",
+    "Una ristra de cebolla",
+    "Un pomo de mayonesa",
+    "2 paquetes de spaghetti",
+    "Un paquete de coditos",
+    "Un paquete de fideos",
+    "2 latas de carne de res prensada",
+    "2 latas de sardinas",
+    "2 paquetes de café",
+    "3 pomos de aceite",
+    "2 latas de pasta de tomate",
+    "3 paquetes de picadillo",
+    "3 paquetes de salchichas",
+    "5 lb de frijoles negros",
+    "10 lb de arroz",
+    "Un cartón de huevos",
+    "5 sazones Goya"
+  ]},
+  { n:5, price:350, items:[
+    "Una ristra de ajo",
+    "Una ristra de cebolla",
+    "2 bolsas de leche en polvo",
+    "Un pomo de mayonesa",
+    "2 paquetes de spaghetti",
+    "Un paquete de coditos",
+    "Un paquete de fideos",
+    "2 latas de carne de res prensada",
+    "2 latas de sardinas",
+    "2 latas de pasta de tomate",
+    "3 paquetes de picadillo",
+    "3 paquetes de salchichas",
+    "2 paquetes de café",
+    "3 pomos de aceite",
+    "10 lb de arroz",
+    "10 lb de frijoles negros",
+    "Un cartón de huevos",
+    "5 sazones Goya",
+    "Dos perniles de cerdo de entre 18-20 lb",
+    "10 lb de pollo"
+  ]}
+];
+
 const $ = id => document.getElementById(id);
 let filter = 'all', term = '', cart = [];
 
@@ -348,6 +484,33 @@ function renderChips(){
 }
 $('q').addEventListener('input', e => { term = e.target.value; renderGrid(); });
 
+/* ===== Ofertas Fin de Año ===== */
+function renderOfertas(){
+  const g = $('ofertas-grid'); g.innerHTML = '';
+  OFERTAS.forEach(o=>{
+    const label = `Oferta #${o.n}`;
+    const c = document.createElement('article');
+    c.className = 'card';
+    c.innerHTML = `<img src="oferta-${o.n}.jpg" alt="${label}" loading="lazy">
+      <div class="card-body">
+        <div class="o-row"><span class="o-tag">${label}</span><span class="o-price">$${o.price}</span></div>
+        <button class="o-toggle" aria-expanded="false">LEER DESCRIPCIÓN</button>
+        <button class="add o-add">+ Agregar</button>
+        <div class="o-desc"><div><ul>${o.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>
+      </div>`;
+    c.querySelector('img').onclick = e => { $('lbi').src = e.target.src; $('lbi').alt = label; $('lb').classList.add('open'); };
+    const t = c.querySelector('.o-toggle'), d = c.querySelector('.o-desc');
+    t.onclick = () => {
+      const open = d.classList.toggle('open');
+      t.setAttribute('aria-expanded', open);
+      t.textContent = open ? 'OCULTAR DESCRIPCIÓN' : 'LEER DESCRIPCIÓN';
+    };
+    const b = c.querySelector('.o-add');
+    b.onclick = () => { addToCart(`${label} ($${o.price})`); b.classList.add('ok'); b.textContent='✓ Agregado'; setTimeout(()=>{b.classList.remove('ok'); b.textContent='+ Agregar';},700); };
+    g.appendChild(c); io.observe(c);
+  });
+}
+
 /* ===== Carrito ===== */
 function addToCart(name){
   const f = cart.find(i=>i.name===name);
@@ -384,7 +547,7 @@ $('ov').onclick = e => { if(e.target===$('ov')) $('ov').classList.remove('open')
 $('lbx').onclick = () => $('lb').classList.remove('open');
 $('lb').onclick = e => { if(e.target===$('lb')) $('lb').classList.remove('open'); };
 
-renderChips(); renderGrid(); renderCart();
+renderChips(); renderGrid(); renderOfertas(); renderCart();
 </script>
 </body>
 </html>
