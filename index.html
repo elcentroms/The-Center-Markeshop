@@ -74,15 +74,27 @@ h1 em{font-style:normal;color:var(--gold)}
 /* PRODUCTOS */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
-.card{background:var(--glass-strong);color:var(--ink);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;
-  box-shadow:0 10px 26px rgba(0,0,0,.28);opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
+/* Tarjetas: glassmorphism sobre el fondo */
+.card{color:var(--cream);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;
+  background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.06)),rgba(8,40,63,.26);
+  border:1px solid rgba(255,255,255,.30);
+  box-shadow:0 12px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.38);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
 .card.in{opacity:1;transform:none}
-.card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;cursor:zoom-in}
-.card-body{padding:10px 10px 12px;display:flex;flex-direction:column;gap:9px;flex:1}
-.name{font-weight:600;font-size:14px;line-height:1.25;flex:1}
-.add{border:none;border-radius:999px;background:var(--petrol);color:#fff;padding:10px;font:600 13px 'Outfit',sans-serif;cursor:pointer;transition:transform .15s,background .15s}
-.add:active{transform:scale(.95)}
-.add.ok{background:var(--gold-d);color:var(--deep)}
+.card img{display:block;width:calc(100% - 16px);margin:8px 8px 0;aspect-ratio:1/1;object-fit:cover;
+  border-radius:calc(var(--r) - 8px);cursor:zoom-in;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.card-body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:14px;flex:1}
+.name{font-weight:600;font-size:14px;line-height:1.25;flex:1;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+/* Botones de tarjeta: neumorphism con sombras suaves */
+.add,.o-toggle{border:none;border-radius:999px;padding:11px 10px;font:600 13px 'Outfit',sans-serif;color:var(--cream);cursor:pointer;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+  box-shadow:4px 4px 10px rgba(2,12,22,.40),-4px -4px 10px rgba(255,255,255,.10);
+  transition:box-shadow .2s,color .2s,transform .15s}
+.add:active,.o-toggle:active{transform:scale(.985);
+  box-shadow:inset 3px 3px 8px rgba(2,12,22,.50),inset -3px -3px 8px rgba(255,255,255,.09)}
+.add.ok,.o-toggle[aria-expanded="true"]{color:var(--gold);
+  box-shadow:inset 3px 3px 8px rgba(2,12,22,.50),inset -3px -3px 8px rgba(255,255,255,.09)}
 .empty{grid-column:1/-1;text-align:center;padding:40px 10px;opacity:.8}
 
 /* OFERTAS FIN DE AÑO */
@@ -90,22 +102,19 @@ h1 em{font-style:normal;color:var(--gold)}
 .ofertas .eyebrow{margin-bottom:4px}
 .ofertas-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
 @media(min-width:700px){.ofertas-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
-.ofertas .card-body{gap:0;padding:12px 14px 14px}
+.ofertas .card-body{gap:0;padding:12px 16px 18px}
 .o-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
-.o-tag{font-weight:600;font-size:14px}
-.o-price{font-family:'Fraunces',serif;font-weight:800;font-size:30px;line-height:1;color:var(--petrol)}
-.o-toggle{margin-top:6px;border:2px solid var(--petrol);background:transparent;color:var(--petrol);border-radius:999px;padding:10px;
-  font:700 13px 'Outfit',sans-serif;letter-spacing:.6px;cursor:pointer;transition:background .2s,color .2s,transform .15s}
-.o-toggle:active{transform:scale(.96)}
-.o-toggle[aria-expanded="true"]{background:var(--petrol);color:#fff}
-.o-add{margin-top:8px}
+.o-tag{font-weight:600;font-size:14px;opacity:.9}
+.o-price{font-family:'Fraunces',serif;font-weight:800;font-size:30px;line-height:1;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.o-toggle{margin-top:8px;font-weight:700;letter-spacing:.6px}
+.o-add{margin-top:16px}
 .o-desc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
 .o-desc.open{grid-template-rows:1fr}
 .o-desc>div{overflow:hidden}
 .o-desc ul{list-style:none;padding:12px 0 0}
-.o-desc li{position:relative;font-size:13.5px;line-height:1.4;padding:6px 0 6px 22px;border-bottom:1px dashed rgba(16,32,46,.15)}
+.o-desc li{position:relative;font-size:13.5px;line-height:1.4;padding:6px 0 6px 22px;border-bottom:1px dashed rgba(255,255,255,.22)}
 .o-desc li:last-child{border-bottom:none}
-.o-desc li::before{content:'✓';position:absolute;left:2px;top:6px;color:var(--gold-d);font-weight:700}
+.o-desc li::before{content:'✓';position:absolute;left:2px;top:6px;color:var(--gold);font-weight:700}
 
 /* COMO FUNCIONA */
 .steps{margin:46px 0 10px}
@@ -576,6 +585,44 @@ const OFERTAS = [
     "Un paquete de galletas de soda grande",
     "Un cartón de huevos",
     "5 sazones Goya"
+  ]},
+  { n:13, price:160, items:[
+    "Una ristra de ajo",
+    "Una ristra de cebolla",
+    "10 lb de arroz",
+    "5 lb de frijoles negros",
+    "5 lb de frijoles colorados",
+    "3 paquetes de salchichas",
+    "3 paquetes de picadillo",
+    "3 pomos de aceite",
+    "Un cartón de huevos",
+    "5 sazones Goya",
+    "5 lb de pollo",
+    "10 lb de lomo de cerdo"
+  ]},
+  { n:14, price:60, items:[
+    "Una ristra de ajo",
+    "Una ristra de cebolla",
+    "5 lb de arroz",
+    "Un cartón de huevos",
+    "Una lata de pasta de tomate",
+    "Un pomo de aceite",
+    "5 lb de pollo"
+  ]},
+  { n:15, price:120, items:[
+    "Una ristra de ajo",
+    "Una ristra de cebolla",
+    "10 lb de arroz",
+    "5 lb de frijoles negros",
+    "2 pomos de aceite",
+    "2 paquetes de picadillo",
+    "2 paquetes de salchichas",
+    "Un cartón de huevos",
+    "2 latas de pasta de tomate",
+    "5 sazones Goya",
+    "5 refrescos instantáneos",
+    "5 lb de lomo de cerdo",
+    "5 lb de pollo"
   ]}
 ];
 
