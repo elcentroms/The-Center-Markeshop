@@ -689,15 +689,15 @@ function renderOfertas(){
       t.textContent = open ? 'OCULTAR DESCRIPCIÓN' : 'LEER DESCRIPCIÓN';
     };
     const b = c.querySelector('.o-add');
-    b.onclick = () => { addToCart(`${label} ($${o.price})`); b.classList.add('ok'); b.textContent='✓ Agregado'; setTimeout(()=>{b.classList.remove('ok'); b.textContent='+ Agregar';},700); };
+    b.onclick = () => { addToCart(`${label} ($${o.price})`, true); b.classList.add('ok'); b.textContent='✓ Agregado'; setTimeout(()=>{b.classList.remove('ok'); b.textContent='+ Agregar';},700); };
     g.appendChild(c); io.observe(c);
   });
 }
 
 /* ===== Carrito ===== */
-function addToCart(name){
+function addToCart(name, oferta = false){
   const f = cart.find(i=>i.name===name);
-  f ? f.qty++ : cart.push({name, qty:1});
+  f ? f.qty++ : cart.push({name, qty:1, oferta});
   renderCart();
 }
 function renderCart(){
@@ -720,7 +720,11 @@ function renderCart(){
   if(count){
     let m = 'Hola, quiero armar este combo:\n';
     cart.forEach(i => m += `- ${i.name} x${i.qty}\n`);
-    m += 'Me gustaría conocer los precios y confirmar el pedido, por favor.';
+    // Las ofertas de fin de año ya tienen precio en la página; los artículos sueltos no
+    const soloOfertas = cart.every(i => i.oferta);
+    m += soloOfertas
+      ? 'Me gustaría confirmar el pedido, por favor.'
+      : 'Me gustaría conocer los precios y confirmar el pedido, por favor.';
     s.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(m)}`;
   }
 }
