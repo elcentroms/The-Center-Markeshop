@@ -75,7 +75,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
 /* Tarjetas: glassmorphism sobre el fondo */
-.card{color:var(--cream);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;
+.card{position:relative;color:var(--cream);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;
   background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.06)),rgba(8,40,63,.26);
   border:1px solid rgba(255,255,255,.30);
   box-shadow:0 12px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.38);
@@ -86,6 +86,10 @@ h1 em{font-style:normal;color:var(--gold)}
   border-radius:calc(var(--r) - 8px);cursor:zoom-in;box-shadow:0 6px 16px rgba(0,0,0,.28)}
 .card-body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:14px;flex:1}
 .name{font-weight:600;font-size:14px;line-height:1.25;flex:1;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.tag-nuevo{position:absolute;top:16px;left:16px;z-index:2;padding:5px 12px;border-radius:999px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-d));color:var(--deep);
+  font:800 11px 'Outfit',sans-serif;letter-spacing:1.2px;text-transform:uppercase;
+  box-shadow:0 4px 12px rgba(0,0,0,.35)}
 /* Botones de tarjeta: neumorphism con sombras suaves */
 .add,.o-toggle{border:none;border-radius:999px;padding:11px 10px;font:600 13px 'Outfit',sans-serif;color:var(--cream);cursor:pointer;
   background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
@@ -103,6 +107,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .ofertas-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
 @media(min-width:700px){.ofertas-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
 .ofertas .card-body{gap:0;padding:12px 16px 18px}
+.ofertas .name{font-size:16px;flex:none;margin-bottom:16px}
 .o-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
 .o-tag{font-weight:600;font-size:14px;opacity:.9}
 .o-price{font-family:'Fraunces',serif;font-weight:800;font-size:30px;line-height:1;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.35)}
@@ -240,6 +245,7 @@ const CATS = {
 
 // categoría | imagen (sin .jpg) | nombre
 const DATA = `
+carnicos|pernil-paleta-asada|Pernil o Paleta de cerdo asada|nuevo
 granos|sazon-goya|Sazón Goya
 enlatados|mayonesa|Mayonesa Los Atrevidos
 granos|cafe-variedad|Café Bustelo
@@ -344,7 +350,7 @@ frutas-vegetales|guayabas|Guayabas
 frutas-vegetales|limon|Limón
 frutas-vegetales|agua-coco|Agua de Coco
 frutas-vegetales|fruta-bomba|Fruta Bomba
-`.trim().split('\n').map(l=>{const [cat,img,name]=l.split('|');return {cat,img,name};});
+`.trim().split('\n').map(l=>{const [cat,img,name,tag]=l.split('|');return {cat,img,name,tag};});
 
 // Ofertas Fin de Año | imagen: oferta-N.jpg
 const OFERTAS = [
@@ -763,16 +769,18 @@ function renderGrid(){
   const g = $('grid'); g.innerHTML = '';
   const list = DATA.filter(p => (filter==='all'||p.cat===filter) && norm(p.name).includes(norm(term)));
   if(!list.length){ g.innerHTML = '<div class="empty">No encontramos ese artículo. Escríbenos por WhatsApp y lo consultamos.</div>'; return; }
-  list.forEach(p=>{
-    const c = document.createElement('article');
-    c.className = 'card';
-    c.innerHTML = `<img src="${p.img}.jpg" alt="${p.name}" loading="lazy">
-      <div class="card-body"><div class="name">${p.name}</div><button class="add">+ Agregar</button></div>`;
-    c.querySelector('img').onclick = e => { $('lbi').src = e.target.src; $('lbi').alt = p.name; $('lb').classList.add('open'); };
-    const b = c.querySelector('.add');
-    b.onclick = () => { addToCart(p.name); b.classList.add('ok'); b.textContent='✓ Agregado'; setTimeout(()=>{b.classList.remove('ok'); b.textContent='+ Agregar';},700); };
-    g.appendChild(c); io.observe(c);
-  });
+  list.forEach(p=>{ const c = productCard(p); g.appendChild(c); io.observe(c); });
+}
+
+function productCard(p){
+  const c = document.createElement('article');
+  c.className = 'card';
+  c.innerHTML = `${p.tag==='nuevo' ? '<span class="tag-nuevo">Nuevo</span>' : ''}<img src="${p.img}.jpg" alt="${p.name}" loading="lazy">
+    <div class="card-body"><div class="name">${p.name}</div><button class="add">+ Agregar</button></div>`;
+  c.querySelector('img').onclick = e => { $('lbi').src = e.target.src; $('lbi').alt = p.name; $('lb').classList.add('open'); };
+  const b = c.querySelector('.add');
+  b.onclick = () => { addToCart(p.name); b.classList.add('ok'); b.textContent='✓ Agregado'; setTimeout(()=>{b.classList.remove('ok'); b.textContent='+ Agregar';},700); };
+  return c;
 }
 
 function renderChips(){
@@ -793,6 +801,7 @@ $('q').addEventListener('input', e => { term = e.target.value; renderGrid(); });
 /* ===== Ofertas Fin de Año ===== */
 function renderOfertas(){
   const g = $('ofertas-grid'); g.innerHTML = '';
+  DATA.filter(p => p.tag === 'nuevo').forEach(p => { const c = productCard(p); g.appendChild(c); io.observe(c); });
   OFERTAS.forEach(o=>{
     const label = `Oferta #${o.n}`;
     const c = document.createElement('article');
